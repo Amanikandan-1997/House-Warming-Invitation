@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Griha Pravesam - House Warming Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#fbeef0;
+  --bg2:#f6d9e0;
+  --green:#7cb342;
+  --green2:#5f9a2e;
+  --gold:#d9b25f;
+  --text:#6b3a4a;
+  --card:#fff8f9;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  font-family:'Cormorant Garamond',serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 20% 10%,var(--bg2),transparent 50%),
+    radial-gradient(circle at 90% 60%,var(--bg2),transparent 45%),
+    var(--bg);
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  opacity:.2;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 8px,#e9a9bb 9px,transparent 10px);
+  background-size:60px 60px;
+  z-index:0;
+}
+
+.container {
+  width:100%;
+  max-width:1000px;
+  margin:auto;
+  padding:0 16px;
+}
+
+.text-center {
+  text-align:center;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 26px;
+  border-radius:50px;
+  border:0;
+  text-decoration:none;
+  font:600 1.1rem 'Cormorant Garamond',serif;
+  cursor:pointer;
+  margin:6px;
+}
+
+.btn-green {
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  box-shadow:0 8px 20px rgba(95,154,46,.3);
+}
+
+.btn-gold {
+  border:2px solid var(--gold);
+  color:var(--text);
+  background:transparent;
+}
+
+section {
+  padding:60px 0;
+  position:relative;
+  z-index:2;
+}
+
+h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:3rem;
+  margin:0 0 20px;
+  text-align:center;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+
+#hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  perspective:1200px;
+  padding:25px 0 45px;
+  gap:12px;
+  overflow:hidden;
+}
+
+/* DIVINE HEADER ABOVE ARCH */
+
+.divine-header {
+  width:100%;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  position:relative;
+  z-index:5;
+}
+
+.vinayagar-icon {
+  font-size:2.8rem;
+  line-height:1.2;
+  filter:drop-shadow(0 3px 5px rgba(180,120,20,.3));
+}
+
+.god-names {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.god-names small {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,19px);
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--text);
+  line-height:1.3;
+}
+
+.divine-line {
+  color:#c69a45;
+  font-size:19px;
+  margin-top:4px;
+}
+
+/* ARCH DESIGN */
+
+.arch-wrap {
+  position:relative;
+  width:min(88vw,420px);
+  aspect-ratio:400/640;
+  transform-style:preserve-3d;
+  transition:transform .15s ease-out;
+  animation:floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  50% {translate:0 -10px;}
+}
+
+.arch-wrap svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  filter:drop-shadow(0 25px 30px rgba(80,120,40,.35));
+}
+
+.arch-text {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-align:center;
+  transform:translateZ(60px);
+  padding:12% 13%;
+  text-shadow:0 2px 6px rgba(0,0,0,.25);
+  gap:5px;
+}
+
+.arch-text small {
+  font-size:clamp(.8rem,3.2vw,1.05rem);
+  line-height:1.35;
+}
+
+.script {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2rem,9vw,3.3rem);
+  line-height:1.15;
+  margin:4px 0;
+  animation:glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {text-shadow:0 0 18px #fff8;}
+}
+
+.divider {
+  width:80%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:10px 0;
+  position:relative;
+}
+
+.divider::after {
+  content:"✦";
+  position:absolute;
+  left:50%;
+  top:-11px;
+  transform:translateX(-50%);
+  color:var(--gold);
+  font-size:18px;
+}
+
+.big {
+  font-size:clamp(2.5rem,11vw,3.8rem);
+  font-weight:600;
+  line-height:1;
+}
+
+.caps {
+  letter-spacing:.1em;
+  font-size:clamp(.85rem,3.3vw,1.1rem);
+}
+
+.addr {
+  font-weight:600;
+  font-size:clamp(.8rem,3.2vw,1.05rem);
+  line-height:1.4;
+  margin-top:3px;
+}
+
+.lotus {
+  position:absolute;
+  pointer-events:none;
+  animation:sway 7s ease-in-out infinite;
+  transform-origin:50% 100%;
+}
+
+@keyframes sway {
+  50% {transform:rotate(4deg) translateY(-6px);}
+}
+
+.l1 {
+  left:-6%;
+  bottom:-3%;
+  width:42%;
+}
+
+.l2 {
+  right:-10%;
+  bottom:12%;
+  width:38%;
+  animation-delay:-3s;
+}
+
+.branch {
+  position:absolute;
+  left:-4px;
+  top:0;
+  font-size:clamp(3rem,9vw,5rem);
+  animation:sway 8s ease-in-out infinite;
+}
+
+.hint {
+  position:absolute;
+  bottom:14px;
+  text-align:center;
+  animation:bounce 2s infinite;
+  font-size:1.1rem;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(8px);}
+}
+
+/* PETALS */
+
+.petal {
+  position:fixed;
+  top:-30px;
+  width:14px;
+  height:18px;
+  background:radial-gradient(circle at 30% 30%,#ffe4ec,#f4a6bd);
+  border-radius:80% 0 80% 0;
+  z-index:5;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+
+@keyframes fall {
+  to {transform:translate(var(--dx),110vh) rotate(720deg);}
+}
+
+/* FLIP CARDS */
+
+.row {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.col-md-4 {
+  flex:0 0 33.333%;
+  padding:10px;
+}
+
+.flip {
+  perspective:900px;
+  height:220px;
+  cursor:pointer;
+}
+
+.flip-in {
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform .8s;
+}
+
+.flip:hover .flip-in,
+.flip.on .flip-in {
+  transform:rotateY(180deg);
+}
+
+.face {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 14px 30px rgba(120,60,80,.2);
+  border:2px solid var(--gold);
+}
+
+.front {
+  background:var(--card);
+}
+
+.back {
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:white;
+  transform:rotateY(180deg);
+}
+
+.face .ico {
+  font-size:3rem;
+}
+
+.face h3 {
+  font-size:1.5rem;
+}
+
+/* COUNTDOWN */
+
+.cd {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.cd div {
+  width:80px;
+  padding:14px 4px;
+  border-radius:16px;
+  background:linear-gradient(160deg,var(--green),var(--green2));
+  color:white;
+  box-shadow:0 10px 20px rgba(95,154,46,.3);
+}
+
+.cd b {
+  display:block;
+  font-size:2rem;
+}
+
+/* REVEAL */
+
+.rv {
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .9s;
+}
+
+.rv.in {
+  opacity:1;
+  transform:none;
+}
+
+/* FAMILY SECTION */
+
+.family-thanks {
+  padding:65px 20px;
+  text-align:center;
+}
+
+.thanks-text {
+  font-size:1.3rem;
+  line-height:1.7;
+  max-width:550px;
+  margin:20px auto;
+}
+
+.warm-regards {
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+  color:#b68a36;
+  margin:25px 0;
+}
+
+.family-sign p {
+  font-size:1.5rem;
+  font-weight:600;
+  margin:12px 0;
+}
+
+.family-sign span {
+  color:#c69a45;
+}
+
+.kids-sign {
+  margin-top:30px;
+}
+
+.kids-sign span {
+  font-size:1rem;
+  letter-spacing:2px;
+}
+
+.kids-sign h3 {
+  font-size:1.5rem;
+}
+
+.thank-you {
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  color:#b68a36;
+  margin-top:25px;
+}
+
+/* MUSIC */
+
+#music {
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:20;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:var(--card);
+  font-size:1.5rem;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+#music.playing {
+  animation:spin2 3s linear infinite;
+}
+
+@keyframes spin2 {
+  to {transform:rotate(360deg);}
+}
+
+/* OPENING SCREEN */
+
+#gate {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  transition:opacity 1s,visibility 1s;
+  text-align:center;
+}
+
+#gate.hide {
+  opacity:0;
+  visibility:hidden;
+}
+
+footer {
+  text-align:center;
+  padding:30px 10px 50px;
+  position:relative;
+  z-index:2;
+}
+
+/* MOBILE */
+
+@media(max-width:767px) {
+  .col-md-4 {
+    flex:0 0 100%;
+  }
+
+  .flip {
+    height:200px;
+  }
+
+  .family-sign p {
+    font-size:1.3rem;
+  }
+}
+
+@media(max-height:700px) {
+  #hero {
+    padding-top:12px;
+    gap:7px;
+  }
+
+  .vinayagar-icon {
+    font-size:2rem;
+  }
+
+  .god-names small {
+    font-size:14px;
+  }
+
+  .arch-wrap {
+    width:min(75vw,350px);
+  }
+
+  .top-image {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.top-image img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+
+<div id="gate">
+  <div style="font-size:4rem"><div class="top-image">
+    <img src="https://png.pngtree.com/png-vector/20250121/ourmid/pngtree-ganesha-the-embodiment-of-prosperity-and-joy-png-image_15287837.png"style="height: 60px; width: 60px;" alt="Housewarming Invitation">
+  </div></div>
+  <h2>Griha Pravesam</h2>
+  <p style="font-size:1.3rem;margin:0 20px 20px">
+    You are warmly invited to our new home
+  </p>
+  <button class="btn btn-green" id="open">
+    Open Invitation 🎶
+  </button>
+</div>
+
+<!-- MUSIC BUTTON -->
+
+<button id="music" title="Music on/off">🎵</button>
+
+<!-- HERO SECTION -->
+
+<section id="hero">
+
+  <!-- DIVINE BLESSINGS ABOVE ARCH -->
+
+  <div class="top-image">
+    <img src="https://png.pngtree.com/png-vector/20250121/ourmid/pngtree-ganesha-the-embodiment-of-prosperity-and-joy-png-image_15287837.png" style="height: 60px; width: 60px;" alt="Housewarming Invitation">
+  </div>
+
+  <!-- Vinayagar & God Names -->
+  <div class="divine-header">
+    <div class="vinayagar-icon"></div>
+    <div class="god-names">
+      <small>Mutharamman Thunai</small>
+      <small>Thikkurichi Mahadevar Thunai</small>
+      <small>Sastha Thunai</small>
+    </div>
+  </div>
+
+  <!-- ARCH DESIGN -->
+
+  <div class="arch-wrap" id="arch">
+
+    <svg viewBox="0 0 400 640" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8bc34a"/>
+          <stop offset="1" stop-color="#6aa832"/>
+        </linearGradient>
+      </defs>
+
+      <path
+        d="M200 8C215 50 250 70 290 80C330 90 350 120 352 150L352 490C350 520 330 550 290 560C250 570 215 590 200 632C185 590 150 570 110 560C70 550 50 520 48 490L48 150C50 120 70 90 110 80C150 70 185 50 200 8Z"
+        fill="url(#g)"
+        stroke="#d9b25f"
+        stroke-width="3"
+      />
+    </svg>
+
+    <div class="arch-text">
+
+      <small>Join us to celebrate our</small>
+
+      <div class="script">
+        Griha Pravesam
+      </div>
+
+      <small>~ House Warming ~</small>
+
+      <div class="divider"></div>
+
+      <div class="caps" id="dd">DECEMBER</div>
+
+      <div class="big" id="dn">14</div>
+
+      <div class="caps" id="dy">
+        MONDAY · 2026
+      </div>
+
+      <div class="caps" id="dt">
+        AT 5 - 6 AM
+      </div>
+
+      <small style="font-style:italic;margin-top:8px">
+        at
+      </small>
+
+      <div class="addr" id="addr">
+        MELA THERU,<br>UNNAMALAIKADAI
+      </div>
+
+    </div>
+
+    <div class="lotus l1" id="lotus1"></div>
+    <div class="lotus l2" id="lotus2"></div>
+
+  </div>
+
+  <div class="hint">Scroll ↓</div>
+
+</section>
+
+<!-- CELEBRATION DETAILS -->
+
+<section>
+  <div class="container">
+
+    <h2 class="rv">Celebration Details</h2>
+
+    <div class="row">
+
+      <div class="col-md-4 rv">
+        <div class="flip">
+          <div class="flip-in">
+
+            <div class="face front">
+              <div class="ico">📅</div>
+              <h3>Date</h3>
+              <span>Tap / hover</span>
+            </div>
+
+            <div class="face back">
+              <h3 id="fd">MONDAY, 14 DEC 2026</h3>
+              <span>Mark your calendar</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 rv">
+        <div class="flip">
+          <div class="flip-in">
+
+            <div class="face front">
+              <div class="ico">⏰</div>
+              <h3>Time</h3>
+              <span>Tap / hover</span>
+            </div>
+
+            <div class="face back">
+              <h3 id="ft">5:00 AM - 6:00 AM</h3>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 rv">
+        <div class="flip">
+          <div class="flip-in">
+
+            <div class="face front">
+              <div class="ico">📍</div>
+              <h3>Venue</h3>
+              <span>Tap / hover</span>
+            </div>
+
+            <div class="face back">
+              <h3 id="fv">MELA THERU, UNNAMALAIKADAI</h3>
+              <span>Our New Home</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section>
+  <div class="container text-center">
+
+    <h2 class="rv">Counting Down</h2>
+
+    <div class="cd rv" id="cd"></div>
+
+  </div>
+</section>
+
+<!-- FAMILY THANK YOU SECTION -->
+
+<section class="family-thanks">
+
+  <div class="container text-center rv">
+
+    <div class="divider"></div>
+
+    <h2>May Your Day Come With Blessings</h2>
+
+    <p class="thanks-text">
+      Your Presence and Blessings
+      Will Make Our New Beginning Special.
+    </p>
+
+    <h3 class="warm-regards">
+      With Love & Warm Regards
+    </h3>
+
+    <div class="family-sign">
+
+      <p>Arunachalam <span>&</span> Amutha</p>
+
+      <p>VigneshRam <span>&</span> Jayasudha</p>
+
+      <p>Manikandan Arunachalam</p>
+
+    </div>
+
+    <div class="kids-sign">
+
+      <span>Our Little Stars</span>
+
+      <h3>Tridev Krithik & Trivarna</h3>
+
+    </div>
+
+    <a class="btn btn-green" id="wa" href="#" target="_blank">
+   WhatsApp
+    </a>
+
+    <a class="btn btn-gold" id="map" href="#" target="_blank">
+      View Location
+    </a>
+
+    <div class="divider"></div>
+
+    <h3 class="thank-you">Thank You ♥</h3>
+
+  </div>
+
+</section>
+
+<footer>
+   Developed By Manikandan  ♥
+</footer>
+
+<script>
+
+/* =================================
+   INVITATION DETAILS
+================================= */
+
+const CFG = {
+
+  date:"2026-12-14T10:00:00",
+
+  dayName:"MONDAY",
+
+  month:"DECEMBER",
+
+  dayNum:"14",
+
+  year:"2026",
+
+  time:"5 - 6 AM",
+
+  address:"MELA THERU,<br>UNNAMALAIKADAI",
+
+  venueShort:"MELA THERU, UNNAMALAIKADAI",
+
+  whatsapp:"917708058159",
+
+  mapQuery:"https://maps.app.goo.gl/dJgybziFNnjZ4gtw8",
+
+  audioFile:"Kanavellam.mp3"
+
+};
+
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+
+/* UPDATE DETAILS */
+
+$("dd").textContent = CFG.month;
+$("dn").textContent = CFG.dayNum;
+$("dy").textContent = CFG.dayName + " · " + CFG.year;
+$("dt").textContent = "AT " + CFG.time;
+$("addr").innerHTML = CFG.address;
+
+$("fd").textContent =
+  CFG.dayName + ", " + CFG.dayNum + " " +
+  CFG.month + " " + CFG.year;
+
+$("fv").textContent = CFG.venueShort;
+$("ft").textContent = CFG.time;
+
+/* WHATSAPP */
+
+$("wa").href =
+  "https://wa.me/" + CFG.whatsapp +
+  "?text=" +
+  encodeURIComponent("Vanakkam! We will attend your housewarming 🏡");
+
+/* GOOGLE MAP */
+
+$("map").href = CFG.mapQuery;
+
+/* =================================
+   LOTUS DESIGN
+================================= */
+
+function lotus(c1,c2) {
+
+  let p = "";
+
+  for(let i=-3;i<=3;i++) {
+
+    p += `
+      <ellipse
+        cx="50"
+        cy="40"
+        rx="9"
+        ry="30"
+        transform="rotate(${i*22} 50 70)"
+        fill="${c1}"
+        stroke="${c2}"
+        stroke-width=".8"
+      />
+    `;
+
+  }
+
+  return `
+    <svg viewBox="0 0 100 100">
+      <ellipse
+        cx="50"
+        cy="88"
+        rx="46"
+        ry="11"
+        fill="#3f8a3a"
+      />
+      ${p}
+      <circle cx="50" cy="62" r="7" fill="#ffd23f"/>
+    </svg>
+  `;
+
+}
+
+$("lotus1").innerHTML = lotus("#f7b6cb","#e57fa1");
+$("lotus2").innerHTML = lotus("#fff3e6","#e8d3b0");
+
+/* FLOWER BRANCH */
+
+$("arch").insertAdjacentHTML(
+  "beforeend",
+  '<div class="branch">🌸🌸</div>'
+);
+
+/* =================================
+   3D ARCH MOVEMENT
+================================= */
+
+const arch = $("arch");
+const hero = $("hero");
+
+function tilt(x,y) {
+
+  const r = hero.getBoundingClientRect();
+
+  const dx = (x-r.left)/r.width-.5;
+  const dy = (y-r.top)/r.height-.5;
+
+  arch.style.transform =
+    `rotateY(${dx*22}deg) rotateX(${-dy*18}deg)`;
+
+}
+
+hero.addEventListener("mousemove",e => {
+  tilt(e.clientX,e.clientY);
+});
+
+hero.addEventListener("touchmove",e => {
+  tilt(e.touches[0].clientX,e.touches[0].clientY);
+},{passive:true});
+
+hero.addEventListener("mouseleave",() => {
+  arch.style.transform = "";
+});
+
+/* =================================
+   FALLING PETALS
+================================= */
+
+for(let i=0;i<22;i++) {
+
+  const p = document.createElement("div");
+
+  p.className = "petal";
+
+  p.style.left = Math.random()*100 + "vw";
+
+  p.style.setProperty(
+    "--dx",
+    (Math.random()*160-80) + "px"
+  );
+
+  p.style.animationDuration =
+    (8+Math.random()*8) + "s";
+
+  p.style.animationDelay =
+    (-Math.random()*14) + "s";
+
+  document.body.appendChild(p);
+
+}
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+const io = new IntersectionObserver(
+
+  es => es.forEach(e => {
+
+    if(e.isIntersecting) {
+      e.target.classList.add("in");
+    }
+
+  }),
+
+  {threshold:.2}
+
+);
+
+document.querySelectorAll(".rv").forEach(el => {
+  io.observe(el);
+});
+
+/* FLIP CARDS */
+
+document.querySelectorAll(".flip").forEach(f => {
+
+  f.addEventListener("click",() => {
+    f.classList.toggle("on");
+  });
+
+});
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+const target = new Date(CFG.date).getTime();
+
+function tick() {
+
+  let d = Math.max(0,target-Date.now());
+
+  const values = [
+    ["Days",864e5],
+    ["Hours",36e5],
+    ["Mins",6e4],
+    ["Secs",1e3]
+  ];
+
+  $("cd").innerHTML = values.map(([name,m]) => {
+
+    const x = Math.floor(d/m);
+
+    d -= x*m;
+
+    return `
+      <div>
+        <b>${String(x).padStart(2,"0")}</b>
+        ${name}
+      </div>
+    `;
+
+  }).join("");
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+/* =================================
+   BACKGROUND MUSIC
+================================= */
+
+let playing = false;
+let audio = null;
+
+function play() {
+
+  if(!audio) {
+
+    audio = new Audio(CFG.audioFile);
+
+    audio.loop = true;
+
+  }
+
+  audio.play().then(() => {
+
+    playing = true;
+
+    $("music").classList.add("playing");
+
+  }).catch(error => {
+
+    console.log("Audio playback error:",error);
+
+    alert("Please check Kanavellam.mp3 file path.");
+
+  });
+
+}
+
+function stop() {
+
+  if(audio) {
+    audio.pause();
+  }
+
+  playing = false;
+
+  $("music").classList.remove("playing");
+
+}
+
+$("music").onclick = () => {
+
+  if(playing) {
+    stop();
+  } else {
+    play();
+  }
+
+};
+
+/* OPEN INVITATION */
+
+$("open").onclick = () => {
+
+  $("gate").classList.add("hide");
+
+  play();
+
+};
+
+</script>
+
+</body>
+</html>

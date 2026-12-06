@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Griha Pravesam – House Warming Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeef0;--bg2:#f6d9e0;--green:#7cb342;--green2:#5f9a2e;--gold:#d9b25f;--ink:#fff;--text:#6b3a4a;--card:#fff8f9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#2a1a20;--bg2:#3a2229;--card:#3b252c;--text:#f3d7df}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cormorant Garamond',Georgia,serif;color:var(--text);
+background:radial-gradient(circle at 20% 10%,var(--bg2),transparent 50%),radial-gradient(circle at 90% 60%,var(--bg2),transparent 45%),var(--bg);
+overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;opacity:.25;pointer-events:none;
+background-image:radial-gradient(circle at 50% 50%,transparent 8px,#e9a9bb 9px,transparent 10px),radial-gradient(circle at 0 0,#e9a9bb 3px,transparent 4px);background-size:60px 60px,30px 30px}
+/* mini bootstrap-style grid (CDN CSS is blocked here; with real hosting use the Bootstrap CDN link instead) */
+.container{width:100%;max-width:1000px;margin:auto;padding:0 16px}
+.row{display:flex;flex-wrap:wrap;margin:0 -10px}
+.row>*{padding:10px;flex:0 0 100%}
+@media(min-width:768px){.col-md-4{flex:0 0 33.333%}}
+.text-center{text-align:center}
+.btn{display:inline-block;padding:12px 26px;border-radius:50px;border:0;text-decoration:none;font:600 1.1rem 'Cormorant Garamond',serif;cursor:pointer;margin:6px;transition:transform .3s}
+.btn:hover{transform:translateY(-3px) scale(1.05)}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;box-shadow:0 8px 20px rgba(95,154,46,.4)}
+.btn-gold{background:transparent;border:2px solid var(--gold);color:var(--text)}
+section{padding:70px 0;position:relative;z-index:2}
+h2{font-family:'Great Vibes',cursive;font-size:3rem;margin:0 0 20px;text-align:center}
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;perspective:1200px;padding:40px 0;overflow:hidden}
+.arch-wrap{position:relative;width:min(88vw,420px);aspect-ratio:400/640;transform-style:preserve-3d;transition:transform .15s ease-out;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -10px}}
+.arch-wrap svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 25px 30px rgba(80,120,40,.45))}
+.arch-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transform:translateZ(60px);padding:14% 12%;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.arch-text small{letter-spacing:.08em;font-size:clamp(1rem,3.8vw,1.25rem)}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,12vw,4rem);line-height:1.05;margin:6px 0;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 18px #fff8}}
+.divider{width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px 0;position:relative}
+.divider::after{content:"✦";position:absolute;left:50%;top:-11px;transform:translateX(-50%);color:var(--gold);font-size:18px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.big{font-size:clamp(3rem,14vw,4.5rem);font-weight:600;line-height:1}
+.caps{letter-spacing:.15em;font-size:clamp(1rem,4vw,1.3rem)}
+.addr{font-weight:600;letter-spacing:.06em;font-size:clamp(.95rem,3.6vw,1.2rem);margin-top:6px}
+.lotus{position:absolute;pointer-events:none;animation:sway 7s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(4deg) translateY(-6px)}}
+.l1{left:-6%;bottom:-3%;width:42%;transform:translateZ(90px)}
+.l2{right:-10%;bottom:12%;width:38%;animation-delay:-3s;transform:translateZ(80px)}
+.branch{position:absolute;left:-4px;top:0;font-size:clamp(3rem,9vw,5rem);animation:sway 8s ease-in-out infinite;transform-origin:0 0}
+.petal{position:fixed;top:-30px;width:14px;height:18px;background:radial-gradient(circle at 30% 30%,#ffe4ec,#f4a6bd);border-radius:80% 0 80% 0;z-index:5;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;animation:bounce 2s infinite;font-size:1.1rem}
+@keyframes bounce{50%{transform:translateY(8px)}}
+/* flip cards */
+.flip{perspective:900px;height:220px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.flip:hover .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;box-shadow:0 14px 30px rgba(120,60,80,.2);border:2px solid var(--gold)}
+.front{background:var(--card)}
+.back{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;transform:rotateY(180deg)}
+.face .ico{font-size:3rem}
+.face h3{margin:6px 0;font-size:1.6rem}
+/* countdown */
+.cd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;perspective:800px}
+.cd div{width:80px;padding:14px 4px;border-radius:16px;background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;box-shadow:0 10px 20px rgba(95,154,46,.35);transform:rotateX(12deg);animation:tilt 4s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotateX(-8deg) translateY(-4px)}}
+.cd b{display:block;font-size:2rem}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px) rotateX(15deg);transition:all .9s}
+.rv.in{opacity:1;transform:none}
+/* music */
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:var(--card);font-size:1.5rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#music.playing{animation:spin2 3s linear infinite}
+.top-controls{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:8px}
+.top-controls #music{position:static}
+#langToggle{margin:0;padding:10px 17px;background:var(--card);font-size:1rem}
+.family-section{padding-top:45px}
+.family-intro{font-size:1.35rem}
+.family-names{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:22px auto;max-width:850px}
+.family-card{min-width:220px;padding:18px 24px;border:1px solid var(--gold);border-radius:18px;background:var(--card);box-shadow:0 8px 22px rgba(120,60,80,.12);font-size:1.5rem;font-weight:600}
+.kids-title{margin-top:28px!important}
+.kids-names{font-size:1.5rem;font-weight:600}
+@media(max-width:480px){.family-card{min-width:100%;font-size:1.3rem}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity 1s,visibility 1s;text-align:center}
+#gate.hide{opacity:0;visibility:hidden}
+footer{text-align:center;padding:30px 10px 50px;position:relative;z-index:2}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div style="font-size:4rem">🏡</div>
+  <h2 data-i18n="title">Griha Pravesam</h2>
+  <p style="font-size:1.3rem;margin:0 20px 20px" data-i18n="gateWelcome">You are warmly invited to our new home</p>
+  <button class="btn btn-green" id="open" data-i18n="open">Open Invitation 🎶</button>
+</div>
+
+<div class="top-controls">
+  <button id="langToggle" class="btn btn-gold" type="button">தமிழ்</button>
+  <button id="music" title="Music on/off" aria-label="Toggle music">🎵</button>
+</div>
+
+<section id="hero">
+  <div class="arch-wrap" id="arch">
+    <svg viewBox="0 0 400 640" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc34a"/><stop offset="1" stop-color="#6aa832"/></linearGradient></defs>
+      <path d="M200 8C215 50 250 70 290 80C330 90 350 120 352 150L352 490C350 520 330 550 290 560C250 570 215 590 200 632C185 590 150 570 110 560C70 550 50 520 48 490L48 150C50 120 70 90 110 80C150 70 185 50 200 8Z" fill="url(#g)" stroke="#d9b25f" stroke-width="3"/>
+    </svg>
+    <div class="arch-text">
+      <small data-i18n="join">Join us to celebrate our</small>
+      <div class="script" data-i18n="title">Griha Pravesam</div>
+      <small data-i18n="subtitle">~ House Warming ~</small>
+      <div class="divider"></div>
+      <div class="caps" id="dd">December</div>
+      <div class="big" id="dn">14</div>
+      <div class="caps" id="dy">MONDAY · 2026</div>
+      <div class="caps" id="dt" style="margin-top:4px">AT 5 PM -6 PM</div>
+      <small style="font-style:italic;margin-top:8px">at</small>
+      <div class="addr" id="addr">MELA THERU,<br>UNNAMALAIKADAI </div>
+    </div>
+    <div class="lotus l1" id="lotus1"></div>
+    <div class="lotus l2" id="lotus2"></div>
+  </div>
+  <div class="hint">Scroll ↓</div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="rv" data-i18n="details">Celebration Details</h2>
+    <div class="row">
+      <div class="col-md-4 rv"><div class="flip"><div class="flip-in">
+        <div class="face front"><div class="ico">📅</div><h3 data-i18n="date">Date</h3><span data-i18n="tap">Tap / hover</span></div>
+        <div class="face back"><h3 id="fd">MONDAY,  14 DEC 2026</h3><span>Mark your calendar</span></div></div></div></div>
+      <div class="col-md-4 rv"><div class="flip"><div class="flip-in">
+        <div class="face front"><div class="ico">⏰</div><h3 data-i18n="time">Time</h3><span data-i18n="tap">Tap / hover</span></div>
+        <div class="face back"><h3 id="ft">5:00 AM - 6:00 AM</h3><span></span></div></div></div></div>
+      <div class="col-md-4 rv"><div class="flip"><div class="flip-in">
+        <div class="face front"><div class="ico">📍</div><h3 data-i18n="venue">Venue</h3><span data-i18n="tap">Tap / hover</span></div>
+        <div class="face back"><h3 id="fv">MELA THERU , UNNAMALAIKADAI</h3><span>Our new home</span></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container text-center">
+    <h2 class="rv" data-i18n="countdown">Counting Down</h2>
+    <div class="cd rv" id="cd"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container text-center rv">
+    <h2 data-i18n="presence">Your Presence Matters</h2>
+    <p style="font-size:1.4rem;max-width:650px;margin:0 auto 20px" data-i18n="blessing">Your blessings and presence will make our new beginning truly special. Please join us with family and friends.</p>
+    <a class="btn btn-green" id="wa" href="#" target="_blank" rel="noopener" data-i18n="rsvp">RSVP on WhatsApp</a>
+    <a class="btn btn-gold" id="map" href="#" target="_blank" rel="noopener" data-i18n="location">View Location</a>
+  </div>
+</section>
+
+<section class="family-section">
+  <div class="container text-center rv">
+    <h2 data-i18n="welcome">We warmly welcome you</h2>
+    <p class="family-intro" data-i18n="familyIntro">With the blessings of our elders,</p>
+    <div class="family-names">
+      <div class="family-card"><span data-i18n="family1">Arunachalam – Amutha</span></div>
+      <div class="family-card"><span data-i18n="family2">VigneshRam – Jayasudha</span></div>
+      <div class="family-card"><span data-i18n="family3">Manikandan</span></div>
+    </div>
+    <h2 class="kids-title" data-i18n="kutties">Our Little Stars</h2>
+    <p class="kids-names">Tridev Krithik&nbsp; • &nbsp;Trivarna</p>
+  </div>
+</section>
+<footer data-i18n="footer">With love ♥ — Family &amp; Friends &amp; Relatives</footer>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CFG={
+  date:"2026-07-26T20:00:00", dayName:"MONDAY", month:"DECEMBER", dayNum:"14", year:"2026", time:"10 AM",
+  address:"MELA THERU,<br>UNNAMALAIKADAI", venueShort:"",
+  whatsapp:"919999999999", mapQuery:"",
+  audioFile:"" // optional: put your own song e.g. "song.mp3". Empty = built-in soft melody
+};
+/* ================================== */
+const $=id=>document.getElementById(id);
+$('dd').textContent=CFG.month;$('dn').textContent=CFG.dayNum;$('dy').textContent=CFG.dayName+" · "+CFG.year;
+$('dt').textContent="AT "+CFG.time;$('addr').innerHTML=CFG.address;$('fv').textContent=CFG.venueShort;
+$('ft').textContent=CFG.time;
+$('fd').textContent=CFG.dayName+", "+CFG.dayNum+" "+CFG.month+" "+CFG.year;
+$('wa').href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("We are happy to attend your housewarming invitation 🏡");
+$('map').href="https://www.google.com/maps/search/"+encodeURIComponent(CFG.mapQuery);
+
+/* lotus svg */
+function lotus(c1,c2){let p='';for(let i=-3;i<=3;i++){p+=`<ellipse cx="50" cy="40" rx="9" ry="30" transform="rotate(${i*22} 50 70)" fill="${c1}" stroke="${c2}" stroke-width=".8" opacity=".95"/>`}
+return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="46" ry="11" fill="#3f8a3a" opacity=".9"/>${p}<circle cx="50" cy="62" r="7" fill="#ffd23f"/></svg>`}
+$('lotus1').innerHTML=lotus('#f7b6cb','#e57fa1');$('lotus2').innerHTML=lotus('#fff3e6','#e8d3b0');
+$('arch').insertAdjacentHTML('beforeend','<div class="branch">🌸🌸</div>');
+
+/* 3D tilt */
+const arch=$('arch'),hero=$('hero');
+function tilt(x,y){const r=hero.getBoundingClientRect();const dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;
+arch.style.transform=`rotateY(${dx*22}deg) rotateX(${-dy*18}deg)`}
+hero.addEventListener('mousemove',e=>tilt(e.clientX,e.clientY));
+hero.addEventListener('touchmove',e=>tilt(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+hero.addEventListener('mouseleave',()=>arch.style.transform='');
+window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)arch.style.transform=`rotateY(${e.gamma/3}deg) rotateX(${(e.beta-45)/-5}deg)`});
+
+/* petals */
+for(let i=0;i<22;i++){const p=document.createElement('div');p.className='petal';
+p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*14)+'s';
+p.style.transform=`scale(${.6+Math.random()*.9})`;document.body.appendChild(p)}
+
+/* reveal + flip on touch */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+
+/* countdown */
+const target=new Date(CFG.date).getTime();
+function tick(){let d=Math.max(0,target-Date.now());const v=[['Days',864e5],['Hours',36e5],['Mins',6e4],['Secs',1e3]];
+$('cd').innerHTML=v.map(([n,m])=>{const x=Math.floor(d/m);d-=x*m;return`<div><b>${String(x).padStart(2,'0')}</b>${n}</div>`}).join('')}
+tick();setInterval(tick,1000);
+
+
+/* ===== ENGLISH / TAMIL LANGUAGE SWITCH ===== */
+let currentLang = "en";
+const translations = {
+  en: {
+    title:"Griha Pravesam", gateWelcome:"You are warmly invited to our new home",
+    open:"Open Invitation 🎶", join:"Join us to celebrate our",
+    subtitle:"~ House Warming ~", details:"Celebration Details",
+    date:"Date", time:"Time", venue:"Venue", tap:"Tap / hover",
+    countdown:"Counting Down", presence:"Your Presence Matters",
+    blessing:"Your blessings and presence will make our new beginning truly special. Please join us with family and friends.",
+    rsvp:"RSVP on WhatsApp", location:"View Location",
+    welcome:"We warmly welcome you", familyIntro:"With the blessings of our elders,",
+    family1:"Arunachalam – Amutha", family2:"VigneshRam – Jayasudha",
+    family3:"Manikandan", kutties:"Our Little Stars",
+    footer:"With love ♥ — Family & Friends & Relatives"
+  },
+  ta: {
+    title:"புதுமனைப் புகுவிழா", gateWelcome:"எங்கள் இல்லத்தின் புதுமனைப் புகுவிழாவிற்கு தங்களை அன்புடன் வரவேற்கிறோம்",
+    open:"அழைப்பிதழைத் திறக்கவும் 🎶", join:"எங்கள் இல்ல விழாவில் கலந்து கொண்டு",
+    subtitle:"~ இல்ல புதுமனைப் புகுவிழா ~", details:"விழா நிகழ்வு விவரங்கள்",
+    date:"தேதி", time:"நேரம்", venue:"இடம்", tap:"தொட்டு பார்க்கவும்",
+    countdown:"விழாவிற்கான நாட்கள்", presence:"தங்கள் வருகையே எங்கள் மகிழ்ச்சி",
+    blessing:"தங்களின் வருகையும் வாழ்த்துகளும் எங்கள் புதிய இல்லத்தின் தொடக்கத்தை சிறப்பாக்கும். குடும்பத்துடன் வருகை தந்து சிறப்பிக்குமாறு அன்புடன் கேட்டுக்கொள்கிறோம்.",
+    rsvp:"WhatsApp மூலம் வருகையை தெரிவிக்கவும்", location:"இடத்தைப் பார்க்க",
+    welcome:"அன்புடன் வரவேற்கிறோம்", familyIntro:"பெரியோர்களின் ஆசியுடன்,",
+    family1:"அருணாசலம் – அமுதா", family2:"விக்னேஷ்ராம் – ஜெயசுதா",
+    family3:"மணிகண்டன்", kutties:"செல்லக் குழந்தைகள்",
+    footer:"அன்புடன் ♥ — குடும்பத்தினர் மற்றும் உறவினர்கள்"
+  }
+};
+function applyLanguage(){
+  document.documentElement.lang = currentLang === "ta" ? "ta" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(translations[currentLang][key]) el.textContent=translations[currentLang][key];
+  });
+  $("langToggle").textContent = currentLang === "en" ? "தமிழ்" : "English";
+}
+$("langToggle").addEventListener("click",()=>{
+  currentLang=currentLang==="en"?"ta":"en";
+  applyLanguage();
+});
+applyLanguage();
+/* ============================================= */
+
+/* music: plays assets/Kanavellam.mp3; make sure the file exists at that path */
+let ctx,timer,playing=false,audio=null,step=0;
+const notes=[392,440,523.25,587.33,523.25,440,392,329.63,392,440,523.25,659.25,587.33,523.25,440,392];
+function note(f,t,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.1)}
+function schedule(){const t=ctx.currentTime+.05;note(notes[step%16],t,1.6,.12,'sine');note(notes[step%16]*2,t,.8,.03,'triangle');
+if(step%4==0)note(notes[step%16]/2,t,3,.07,'sine');step++}
+function play(){
+  if(CFG.audioFile){
+    audio=audio||Object.assign(new Audio(CFG.audioFile),{loop:true});
+    audio.play().then(()=>{$('music').classList.add('playing')}).catch(err=>{
+      console.warn("Could not play the invitation song. Check assets/Kanavellam.mp3",err);
+    });
+  } else {
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    ctx.resume();schedule();timer=setInterval(schedule,650);
+    $('music').classList.add('playing');
+  }
+  playing=true;
+}
+function stop(){audio&&audio.pause();clearInterval(timer);ctx&&ctx.suspend();playing=false;$('music').classList.remove('playing')}
+$('music').onclick=()=>playing?stop():play();
+$('open').onclick=()=>{$('gate').classList.add('hide');play()};
+</script>
+</body>
+</html>
